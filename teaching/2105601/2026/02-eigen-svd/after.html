@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>2105601 · Session 2 · After class · Eigenvalues, the SVD and conditioning</title><style>
+:root{--teal:#0F6E6B;--amber:#E29A2D;--rust:#BE654C;--graphite:#333F4A;--ink:#1C242B;--slate:#66727C;--mist:#B9C1C6;--paper:#F3F0EB;--sand:#DFC98F;--ok:#0F6E6B;--bad:#BE654C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:18px 16px 80px}
+header h1{color:var(--teal);font-size:30px;margin:4px 0 2px}
+.kicker{color:var(--amber);font-weight:700;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+.sub{color:var(--slate);font-size:15px}
+.prog{position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:3}
+.bar{height:8px;background:#e2ddd4;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.prog span{font-size:13px;color:var(--slate)}
+.card{background:#fff;border-radius:14px;padding:18px 18px 16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:21px;margin:0 0 4px;color:var(--teal)}
+.card h3{font-size:17px;margin:16px 0 6px}
+.step{border-left:4px solid var(--mist);padding:2px 0 2px 14px;margin:14px 0}
+.step.done{border-color:var(--teal)}.step.locked{opacity:.45;pointer-events:none}
+.step.locked .chart,.step.locked .kpi,.step.locked .chk,.step.locked input[type=range],.step.locked .row{display:none}
+.step.locked::after{content:"Finish the step above to open this one.";display:block;font-size:13px;color:var(--slate)}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 8px;margin-right:6px;color:#fff;background:var(--slate)}
+.tag.p{background:var(--amber)}.tag.r{background:var(--teal)}.tag.c{background:var(--graphite)}.tag.e{background:var(--rust)}
+textarea,input[type=text],select{font:inherit;font-size:16px;width:100%;border:1.5px solid var(--mist);border-radius:8px;padding:8px 10px;background:#fff}
+textarea{min-height:70px}
+button{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:none;background:var(--teal);color:#fff;cursor:pointer;margin:8px 8px 0 0}
+button.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row label{flex:1 1 240px}
+.chk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.chk input{width:150px}
+.fb{font-size:15px}.fb.ok{color:var(--ok);font-weight:700}.fb.bad{color:var(--bad)}
+.choices label{display:block;margin:4px 0}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.kpi div{background:var(--paper);border-radius:10px;padding:6px 12px;font-size:14px;color:var(--slate)}.kpi b{display:block;font-size:20px;color:var(--ink)}
+.chart{background:var(--paper);border-radius:12px;padding:6px;margin:8px 0}
+svg{width:100%;height:auto;display:block}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.note{font-size:14px;color:var(--slate)}
+.hidden{display:none}
+pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+a{color:var(--teal)}
+
+details{margin:2px 0 10px 18px}summary{cursor:pointer;color:var(--teal);font-size:14px}
+table.kr{border-collapse:collapse;width:100%;font-size:15px}table.kr td,table.kr th{padding:6px 8px;border-bottom:1px solid #e6e3dd;text-align:left}table.kr th{background:var(--paper)}table.kr td.n{text-align:right}
+.q{margin:10px 0 2px}
+.time{margin-left:10px}
+@media print{.nav{display:none!important}details>summary{display:none}details{margin-left:0;color:var(--slate)}details::before{content:"Answer: ";font-weight:700}}
+</style></head>
+<body><main><header><div class="kicker">2105601 · Session 2 · After class</div><h1>Eigenvalues, the SVD and conditioning</h1><div class="sub">Read it after Session 2. The practice questions go one step beyond the slides and the lab; answers are folded under each.</div><div class="nav"><a href="s02-after.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="problems.html">Problem set</a><a href="before.html">Before class</a></div></header><section class="card"><h2>You should now be able to</h2><ul><li>Compute eigenvalues and eigenvectors of small matrices and diagonalize when possible</li><li>State and use the spectral theorem and the Rayleigh quotient bounds</li><li>Explain why eigenvalues do not measure stretch for non-normal matrices</li><li>Compute and interpret singular values, the condition number and the numerical rank</li><li>Use the SVD to judge which parameter combinations data can identify, and reparameterize to remove correlation</li></ul><p class="note">If any line is not yet true for you, go back to that part of the narrated slides before Session 3.</p></section><section class="card"><h2>Key results from Session 2</h2><table class="kr"><tr><th>Result</th><th>Value</th></tr><tr><td>M = [[3, 1], [1, 2]]: eigenvalues</td><td class="n">3.618, 1.382</td></tr><tr><td>Shear [[1, 2], [0, 1]]: singular values</td><td class="n">2.414, 0.414</td></tr><tr><td>Arrhenius fit, raw form: correlation of ln A and E<sub>a</sub></td><td class="n">−0.998</td></tr><tr><td>Arrhenius fit: E<sub>a</sub></td><td class="n">75.1 kJ/mol in every form</td></tr><tr><td>Mixture spectra: numerical rank (noise threshold 0.023)</td><td class="n">3</td></tr><tr><td>Lab 2 code step: rms of X − X<sub>3</sub></td><td class="n">0.00174 (noise level 0.002)</td></tr></table></section><section class="card"><h2>Two worked examples</h2><h3>1. Same arrow, two sets of axes</h3><p>For symmetric M = QΛQᵀ, the coordinates of x in the eigenvector basis are y = Qᵀx. Q is a rotation, so |y| = |x|. In those coordinates M acts as y<sub>i</sub> → λ<sub>i</sub>y<sub>i</sub>: no mixing. That is the picture behind every use of diagonalization in the rest of the course.</p><h3>2. Centering removes the correlation</h3><p>With u = 1/T, the correlation of the intercept and slope is −ū/√(mean u²). For 300–360 K this is −0.998. Writing the model as ln k = ln k<sub>ref</sub> + slope·(u − ū) makes the intercept the rate at a temperature inside the data, and the correlation becomes zero. The fit and E<sub>a</sub> do not change; only the meaning of the intercept does.</p></section><section class="card"><h2>Three mistakes to avoid</h2><ul><li>Judging a matrix by its eigenvalues alone. A non-normal matrix can stretch far more than its largest eigenvalue suggests.</li><li>Solving least squares through MᵀM. Forming MᵀM squares the condition number; use QR or the SVD.</li><li>Reporting strongly correlated parameters without saying so. Report the correlation, or reparameterize at a reference point.</li></ul></section><section class="card"><h2>Practice</h2><p>Work on paper first.</p><p class="q">1. Diagonalize [[4, 1], [2, 3]].</p><details><summary>Answer</summary>λ = 5 with v = (1, 1), λ = 2 with v = (1, −2); M = VΛV⁻¹.</details><p class="q">2. Find the singular values of [[3, 0], [4, 5]] and κ.</p><details><summary>Answer</summary>√45 = 6.708 and √5 = 2.236; κ = 3.</details><p class="q">3. Use x = (1, 1, 1) to bound the smallest eigenvalue of [[2, −1, 0], [−1, 2, −1], [0, −1, 2]].</p><details><summary>Answer</summary>Rayleigh quotient 2/3, so λ<sub>min</sub> ≤ 0.667 (exactly 0.586).</details><p class="q">4. κ(X) = 10⁴. What is κ(XᵀX)?</p><details><summary>Answer</summary>10⁸.</details><p class="q">5. What is the best rank-1 approximation error of [[3, 0], [4, 5]] in the 2-norm?</p><details><summary>Answer</summary>σ<sub>2</sub> = 2.236 (Eckart–Young).</details><p class="q">6. A sensitivity matrix has singular values 5, 2 and 0.001. How many parameter combinations can the data determine well?</p><details><summary>Answer</summary>Two; the third combination is nearly invisible to the data.</details></section><section class="card"><h2>Next: Session 3</h2><p>Session 3 uses eigenvalues to solve linear systems of ODEs: each mode decays or oscillates with its own eigenvalue, and the matrix exponential collects them.</p><p>Finish Lab 2 and upload your answer file to myCourseVille if you have not yet, and work through the <a href="problems.html">problem set</a>. Before Session 3, read its before-class notes.</p></section><p class="note">2105601 Advanced Engineering Mathematics for Chemical Engineers · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · semester 2, academic year 2026</p></main></body></html>

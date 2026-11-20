@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>2105601 · Session 6 · Before class · Scaling and perturbation methods</title><style>
+:root{--teal:#0F6E6B;--amber:#E29A2D;--rust:#BE654C;--graphite:#333F4A;--ink:#1C242B;--slate:#66727C;--mist:#B9C1C6;--paper:#F3F0EB;--sand:#DFC98F;--ok:#0F6E6B;--bad:#BE654C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:18px 16px 80px}
+header h1{color:var(--teal);font-size:30px;margin:4px 0 2px}
+.kicker{color:var(--amber);font-weight:700;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+.sub{color:var(--slate);font-size:15px}
+.prog{position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:3}
+.bar{height:8px;background:#e2ddd4;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.prog span{font-size:13px;color:var(--slate)}
+.card{background:#fff;border-radius:14px;padding:18px 18px 16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:21px;margin:0 0 4px;color:var(--teal)}
+.card h3{font-size:17px;margin:16px 0 6px}
+.step{border-left:4px solid var(--mist);padding:2px 0 2px 14px;margin:14px 0}
+.step.done{border-color:var(--teal)}.step.locked{opacity:.45;pointer-events:none}
+.step.locked .chart,.step.locked .kpi,.step.locked .chk,.step.locked input[type=range],.step.locked .row{display:none}
+.step.locked::after{content:"Finish the step above to open this one.";display:block;font-size:13px;color:var(--slate)}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 8px;margin-right:6px;color:#fff;background:var(--slate)}
+.tag.p{background:var(--amber)}.tag.r{background:var(--teal)}.tag.c{background:var(--graphite)}.tag.e{background:var(--rust)}
+textarea,input[type=text],select{font:inherit;font-size:16px;width:100%;border:1.5px solid var(--mist);border-radius:8px;padding:8px 10px;background:#fff}
+textarea{min-height:70px}
+button{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:none;background:var(--teal);color:#fff;cursor:pointer;margin:8px 8px 0 0}
+button.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row label{flex:1 1 240px}
+.chk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.chk input{width:150px}
+.fb{font-size:15px}.fb.ok{color:var(--ok);font-weight:700}.fb.bad{color:var(--bad)}
+.choices label{display:block;margin:4px 0}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.kpi div{background:var(--paper);border-radius:10px;padding:6px 12px;font-size:14px;color:var(--slate)}.kpi b{display:block;font-size:20px;color:var(--ink)}
+.chart{background:var(--paper);border-radius:12px;padding:6px;margin:8px 0}
+svg{width:100%;height:auto;display:block}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.note{font-size:14px;color:var(--slate)}
+.hidden{display:none}
+pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+a{color:var(--teal)}
+
+details{margin:2px 0 10px 18px}summary{cursor:pointer;color:var(--teal);font-size:14px}
+table.kr{border-collapse:collapse;width:100%;font-size:15px}table.kr td,table.kr th{padding:6px 8px;border-bottom:1px solid #e6e3dd;text-align:left}table.kr th{background:var(--paper)}table.kr td.n{text-align:right}
+.q{margin:10px 0 2px}
+.time{margin-left:10px}
+@media print{.nav{display:none!important}details>summary{display:none}details{margin-left:0;color:var(--slate)}details::before{content:"Answer: ";font-weight:700}}
+</style></head>
+<body><main><header><div class="kicker">2105601 · Session 6 · Before class</div><h1>Scaling and perturbation methods</h1><div class="sub">About 30 minutes. Read it before Session 6, try the questions, and bring what is still unclear.</div><div class="nav"><a href="s06-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="problems.html">Problem set</a><a href="after.html">After class</a></div></header><section class="card"><h2>The question for Session 6 <span class="time">3 min</span></h2><p>How fast does a catalyst pellet react when diffusion inside it is slow? You could solve the equations numerically for every case, or you could find the one group that controls the answer and a formula that holds when that group is large or small. Session 6 is about the second approach: scaling and perturbation.</p></section><section class="card"><h2>Scaling <span class="time">7 min</span></h2><p>Divide each variable by the size it actually reaches: a length by the pellet half thickness, a concentration by its surface value, a time by the relevant process time. The equation then contains only dimensionless groups. For a first-order reaction in a slab, D c″ = k c becomes u″ = φ²u with the <b>Thiele modulus</b> φ² = kL²/D, the ratio of diffusion time to reaction time.</p></section><section class="card"><h2>Regular perturbation <span class="time">6 min</span></h2><p>If a group ε is small and setting ε = 0 leaves a problem of the same kind, expand the solution as y ≈ y<sub>0</sub> + εy<sub>1</sub> + ε²y<sub>2</sub>, substitute, and collect powers of ε. Each order gives a linear problem driven by the lower orders. The error of a two-term result should fall like ε²: check it numerically.</p></section><section class="card"><h2>Singular perturbation <span class="time">7 min</span></h2><p>If ε multiplies the highest derivative, setting ε = 0 lowers the order and a boundary condition is lost. The lost condition is recovered in a thin <b>boundary layer</b>, found by stretching the coordinate. The <b>outer</b> solution (away from the layer) and the <b>inner</b> solution (in it) are <b>matched</b>, and a <b>composite</b> solution, outer + inner − common part, is valid everywhere.</p></section><section class="card"><h2>The quasi-steady-state approximation <span class="time">4 min</span></h2><p>In enzyme kinetics, setting the time derivative of the enzyme–substrate complex to zero gives the Michaelis–Menten rate. That is the outer solution of a singular perturbation, and its small parameter is ε = E<sub>0</sub>/(S<sub>0</sub> + K<sub>M</sub>), not E<sub>0</sub>/S<sub>0</sub>.</p></section><section class="card"><h2>Check yourself <span class="time">5 min</span></h2><p>Write your answers first, then open each one.</p><p class="q">1. Scale D c″ = k c² on a slab of half thickness L with surface concentration c<sub>s</sub>. What is the modulus?</p><details><summary>Answer</summary>φ² = k c<sub>s</sub>L²/D.</details><p class="q">2. Expand the root of x² + εx − 1 = 0 near 1 to O(ε).</p><details><summary>Answer</summary>x ≈ 1 − ε/2.</details><p class="q">3. Halving ε cuts the error by four. What order is the error?</p><details><summary>Answer</summary>O(ε²).</details><p class="q">4. Why does setting ε = 0 in εy″ + y′ + y = 0 lose a boundary condition?</p><details><summary>Answer</summary>The equation drops to first order, which can satisfy only one condition.</details><p class="q">5. K<sub>M</sub> = 50 μM, S<sub>0</sub> = 5 μM, E<sub>0</sub> = 10 μM. Is the QSSA safe?</p><details><summary>Answer</summary>ε = 10/55 ≈ 0.18: marginal; check numerically.</details><p class="q">6. A first-order pellet has φ = 20. Estimate η.</p><details><summary>Answer</summary>η ≈ 1/φ = 0.05.</details><p class="note">If you got five or six right, you are ready. If not, reread the section that the question comes from.</p></section><section class="card"><h2>Words to know</h2><p>dimensionless group · Thiele modulus, effectiveness factor · small parameter · regular and singular perturbation · outer, inner, matching, composite · boundary layer · quasi-steady-state approximation · secular term</p><p class="note">Want more? Rice and Do, the chapter on approximate and perturbation methods; Bender and Orszag, Chapters 7 and 9 (optional).</p></section><p class="note">2105601 Advanced Engineering Mathematics for Chemical Engineers · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · semester 2, academic year 2026</p></main></body></html>

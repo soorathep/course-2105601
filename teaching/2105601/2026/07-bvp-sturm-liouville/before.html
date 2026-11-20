@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>2105601 · Session 7 · Before class · Boundary value problems and Sturm–Liouville theory</title><style>
+:root{--teal:#0F6E6B;--amber:#E29A2D;--rust:#BE654C;--graphite:#333F4A;--ink:#1C242B;--slate:#66727C;--mist:#B9C1C6;--paper:#F3F0EB;--sand:#DFC98F;--ok:#0F6E6B;--bad:#BE654C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:18px 16px 80px}
+header h1{color:var(--teal);font-size:30px;margin:4px 0 2px}
+.kicker{color:var(--amber);font-weight:700;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+.sub{color:var(--slate);font-size:15px}
+.prog{position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:3}
+.bar{height:8px;background:#e2ddd4;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.prog span{font-size:13px;color:var(--slate)}
+.card{background:#fff;border-radius:14px;padding:18px 18px 16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:21px;margin:0 0 4px;color:var(--teal)}
+.card h3{font-size:17px;margin:16px 0 6px}
+.step{border-left:4px solid var(--mist);padding:2px 0 2px 14px;margin:14px 0}
+.step.done{border-color:var(--teal)}.step.locked{opacity:.45;pointer-events:none}
+.step.locked .chart,.step.locked .kpi,.step.locked .chk,.step.locked input[type=range],.step.locked .row{display:none}
+.step.locked::after{content:"Finish the step above to open this one.";display:block;font-size:13px;color:var(--slate)}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:2px 8px;margin-right:6px;color:#fff;background:var(--slate)}
+.tag.p{background:var(--amber)}.tag.r{background:var(--teal)}.tag.c{background:var(--graphite)}.tag.e{background:var(--rust)}
+textarea,input[type=text],select{font:inherit;font-size:16px;width:100%;border:1.5px solid var(--mist);border-radius:8px;padding:8px 10px;background:#fff}
+textarea{min-height:70px}
+button{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:none;background:var(--teal);color:#fff;cursor:pointer;margin:8px 8px 0 0}
+button.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row label{flex:1 1 240px}
+.chk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.chk input{width:150px}
+.fb{font-size:15px}.fb.ok{color:var(--ok);font-weight:700}.fb.bad{color:var(--bad)}
+.choices label{display:block;margin:4px 0}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.kpi div{background:var(--paper);border-radius:10px;padding:6px 12px;font-size:14px;color:var(--slate)}.kpi b{display:block;font-size:20px;color:var(--ink)}
+.chart{background:var(--paper);border-radius:12px;padding:6px;margin:8px 0}
+svg{width:100%;height:auto;display:block}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.note{font-size:14px;color:var(--slate)}
+.hidden{display:none}
+pre.sum{white-space:pre-wrap;background:var(--paper);border-radius:10px;padding:12px;font-size:14px}
+a{color:var(--teal)}
+
+details{margin:2px 0 10px 18px}summary{cursor:pointer;color:var(--teal);font-size:14px}
+table.kr{border-collapse:collapse;width:100%;font-size:15px}table.kr td,table.kr th{padding:6px 8px;border-bottom:1px solid #e6e3dd;text-align:left}table.kr th{background:var(--paper)}table.kr td.n{text-align:right}
+.q{margin:10px 0 2px}
+.time{margin-left:10px}
+@media print{.nav{display:none!important}details>summary{display:none}details{margin-left:0;color:var(--slate)}details::before{content:"Answer: ";font-weight:700}}
+</style></head>
+<body><main><header><div class="kicker">2105601 · Session 7 · Before class</div><h1>Boundary value problems and Sturm–Liouville theory</h1><div class="sub">About 30 minutes. Read it before Session 7, try the questions, and bring what is still unclear.</div><div class="nav"><a href="s07-before.pdf" download><b>Download PDF</b></a><a href="slides.html">Slides</a><a href="lab.html">Lab</a><a href="problems.html">Problem set</a><a href="after.html">After class</a></div></header><section class="card"><h2>The question for Session 7 <span class="time">3 min</span></h2><p>A tubular reactor with some back-mixing converts less than plug flow but more than a stirred tank. How much less, and what conditions belong at its inlet and outlet? Session 7 is about differential equations with conditions at two ends, the mathematics behind pellets, reactors and heat exchangers.</p></section><section class="card"><h2>Boundary conditions are balances <span class="time">7 min</span></h2><p>Every boundary condition comes from a balance at the boundary.</p><ul><li><b>Dirichlet</b>: the value is fixed, e.g. surface concentration known.</li><li><b>Neumann</b>: the flux is fixed, e.g. zero gradient at a center of symmetry.</li><li><b>Robin</b>: flux into the body equals film transfer, u′(1) = Bi(1 − u(1)).</li><li><b>Danckwerts</b>: at a reactor inlet, u(0) − u′(0)/Pe = 1; at the outlet, u′(1) = 0.</li></ul><p>A second-order equation needs two conditions in total.</p></section><section class="card"><h2>Solving them numerically <span class="time">5 min</span></h2><p><b>Shooting</b> guesses the missing initial value and integrates; it fails when one solution grows fast, because errors in the guess are amplified. <b>Collocation</b> (scipy's solve_bvp) solves for the whole profile at once and adapts the mesh. Use collocation, and test it on a case with an exact solution.</p></section><section class="card"><h2>Sturm–Liouville problems <span class="time">7 min</span></h2><p>Equations of the form −(p u′)′ + q u = λ w u with p, w &gt; 0 and separated boundary conditions are the differential-equation version of symmetric matrices. Their eigenvalues are real and ordered, their eigenfunctions are orthogonal with weight w, and any reasonable function can be expanded in them, just as a vector is expanded in an orthonormal basis.</p></section><section class="card"><h2>Green's functions <span class="time">5 min</span></h2><p>The Green's function G(x, s) is the response to a unit point source at s. The solution for any source f is u(x) = ∫ G(x, s) f(s) ds. For −u″ = f with u(0) = u(1) = 0, G = x(1 − s) for x &lt; s and s(1 − x) for x &gt; s.</p></section><section class="card"><h2>Check yourself <span class="time">5 min</span></h2><p>Write your answers first, then open each one.</p><p class="q">1. Write the condition at the center of a symmetric slab.</p><details><summary>Answer</summary>u′(0) = 0.</details><p class="q">2. Write the Robin condition for a film with Biot number Bi.</p><details><summary>Answer</summary>u′(1) = Bi(1 − u(1)).</details><p class="q">3. Does −u″ = 1 with u′(0) = u′(1) = 0 have a solution?</p><details><summary>Answer</summary>No: integrating gives u′(1) − u′(0) = −1 ≠ 0.</details><p class="q">4. Why is shooting from the center hopeless for a slab at φ = 40?</p><details><summary>Answer</summary>Errors in the guess grow by cosh 40 ≈ 10¹⁷, beyond double precision.</details><p class="q">5. The eigenfunctions of −u″ = λu, u(0) = u(1) = 0?</p><details><summary>Answer</summary>sin nπx with λ = n²π².</details><p class="q">6. Plug flow, first order, D A = 2: conversion?</p><details><summary>Answer</summary>1 − e<sup>−2</sup> = 0.865.</details><p class="note">If you got five or six right, you are ready. If not, reread the section that the question comes from.</p></section><section class="card"><h2>Words to know</h2><p>boundary value problem · Dirichlet, Neumann, Robin, Danckwerts · Biot number, Péclet number · shooting, collocation · Sturm–Liouville, eigenfunction, weight function · Fredholm alternative · Green's function · Bessel function</p><p class="note">Want more? Rice and Do, the chapters on Sturm–Liouville problems and boundary value problems; Levenspiel, <i>Chemical Reaction Engineering</i>, the chapter on the dispersion model.</p></section><p class="note">2105601 Advanced Engineering Mathematics for Chemical Engineers · Soorathep Kheawhom, Department of Chemical Engineering, Chulalongkorn University · semester 2, academic year 2026</p></main></body></html>
