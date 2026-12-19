@@ -168,7 +168,7 @@ const setPrompt = () => {
   const n = Number($('session').value); $('prompt').textContent = prompt(n);
   const scope = scopeOf(n);
   $('whole').hidden = !scope;
-  if (scope === 'term') { $('wholeTitle').textContent = 'The whole course, Sessions 1 to 15'; $('wholeNote').textContent = 'Last session of the course: questions about the course as a whole, including the slides and the labs. All optional.'; }
+  if (scope === 'term') { $('wholeTitle').textContent = `Sessions 1 to ${TOTAL}, the whole of this part of the course`; $('wholeNote').textContent = 'Last session before the midterm: questions about the course as a whole, including the slides and the labs. All optional.'; }
   if (scope === 'pre-midterm') { $('wholeTitle').textContent = `Sessions 1 to ${MIDTERM} so far`; $('wholeNote').textContent = 'Last session before the midterm: questions about the course so far, including the slides and the labs. All optional.'; }
   document.querySelectorAll('.span-scope').forEach((e) => { e.textContent = scope === 'term' ? 'was the course' : `were Sessions 1 to ${MIDTERM}`; });
 };
